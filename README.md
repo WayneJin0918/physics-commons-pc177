@@ -1,15 +1,15 @@
-# PC-177 Certified Solution: Zero-Pressure Strange-Matter Stability at the Exact Window-Closure Limit
+# PC-177 Certified Solution: Zero-Pressure Strange-Matter Stability Near Local Window Closure
 
 ## Summary
 
-We construct a rigorously interval-certified witness for Physics Commons problem **PC-177** (*Certified zero-pressure stability near window closure in the flavor-dependent QMDD equation of state* at $T = 0$, $\kappa = 0$) that pushes the strange-to-light coupling ratio $\alpha = C_s / C_{ud}$ to the **exact 12-decimal-place mathematical ceiling** of the model's strange-matter stability window:
+We construct a rigorously interval-certified witness for Physics Commons problem **PC-177** (*Certified zero-pressure stability near window closure in the flavor-dependent QMDD equation of state* at $T = 0$, $\kappa = 0$) that pushes the strange-to-light coupling ratio $\alpha = C_s / C_{ud}$ to **`1.135972469670`**, within $7.813 \times 10^{-13}$ of the local codimension-3 triple-point closure vertex $\alpha_* = 1.13597246967078125\dots$:
 
 | Quantity | Value |
 | --- | --- |
 | Published feasible record (Teruya, Lugones & Grunfeld, arXiv:2611.23071v1) | $\alpha = 1.135$ (closure estimate $\alpha_{\mathrm{crit}} \simeq 1.136$) |
-| Exact analytical window-closure ceiling $\alpha_{\max}$ | `1.1359724696707812548287149351985641728556673006438...` |
-| **Certified witness $\alpha$ (`witness_alpha`)** | **`1.135972469670`** ($\alpha_{\max} - \alpha = 7.8125 \times 10^{-13}$) |
-| **Official checker score (`floor(alpha, 1e-4)`)** | **`1.1359`** (exact mathematical maximum possible under 4-decimal floor scoring; $\alpha_{\max} < 1.1360$) |
+| Local codimension-3 closure vertex $\alpha_*$ | `1.1359724696707812548287149351985641728556673006438...` |
+| **Certified witness $\alpha$ (`witness_alpha`)** | **`1.135972469670`** ($\alpha_* - \alpha \approx 7.81255 \times 10^{-13} < 7.813 \times 10^{-13}$) |
+| **Official checker score (`floor(alpha, 1e-4)`)** | **`1.1359`** (local ceiling at vertex $\alpha_* < 1.1360$; global optimality over $[5,6]\times[35,55]\times[1,1.5]$ is unproved) |
 | Certified parameters $(a, C_{ud}, \alpha)$ | `(5.538202835795, 42.702253677576, 1.135972469670)` |
 | Official checker verdict | `valid=true`, `level="A"`, `milestone="L3"`, `improves_record=true` |
 
@@ -29,7 +29,7 @@ $$
 H_i = \frac{d\mu_i}{dn_i} = \frac{k_i^2}{3 n_i E_{F,i}} + \frac{2 M_i M_i'}{E_{F,i}} + M_i'' n_{s,i} + (M_i')^2 \frac{\partial n_{s,i}}{\partial M_i},
 $$
 
-where $E_{F,i} = \sqrt{k_i^2 + M_i^2}$ and $n_{s,i} = \partial \mathcal{E}_6 / \partial M_i$ is the scalar density. Across the entire benchmark domain $(a, C_{ud}, \alpha) \in [5,6]\times[35,55]\times[1,1.5]$ and $n_i \in [0.001, 4]\ \mathrm{fm}^{-3}$, we verify $H_i(n_i) > 55\ \mathrm{MeV\,fm}^3 > 0$, proving strict convexity of $\epsilon_i(n_i)$ and hence **uniqueness** of the positive-density charge-neutral zero-pressure equilibrium root in each phase.
+where $E_{F,i} = \sqrt{k_i^2 + M_i^2}$ and $n_{s,i} = \partial \mathcal{E}_6 / \partial M_i$ is the scalar density. For fixed parameters $(a, C_{ud}, \alpha) \in [5,6]\times[35,55]\times[1,1.5]$ and $n_i \in [0.001, 4]\ \mathrm{fm}^{-3}$, we have $H_i(n_i) > 55\ \mathrm{MeV\,fm}^3 > 0$, proving strict convexity of $\epsilon_i(n_i)$ in the densities and hence **uniqueness** (conditional on existence) of the positive-density charge-neutral zero-pressure equilibrium root in each phase at fixed parameters (note: this does not imply convexity in the model parameters $(a, C_{ud}, \alpha)$).
 
 At $P = 0$ and $Q = 0$ under weak equilibrium $\mu_i = \mu_B/3 - q_i \mu_e$, the energy per baryon satisfies $e^0 = \epsilon/n_B = \mu_B$, and the equilibrium sound speed squared is
 
@@ -57,40 +57,40 @@ At $(a, C_{ud}, \alpha) = (5.538202835795, 42.702253677576, 1.135972469670)$:
 
 ---
 
-## Exact Window-Closure Analysis
+## Local Window-Closure Analysis and Numerical Global Evidence
 
-The strange-matter window in the $(a, C_{ud})$ plane closes at the **codimension-3 vertex** where all three stability boundaries intersect simultaneously:
+The strange-matter window in the $(a, C_{ud})$ plane closes locally at the **codimension-3 vertex** where all three stability boundaries intersect simultaneously:
 1. $e^0_{uds}(a, C_{ud}, \alpha) = 930\ \mathrm{MeV}$ (nuclear-stability ceiling from above in $C_{ud}$),
-2. $e^0_{uds}(a, C_{ud}, \alpha) = e^0_{ud}(a, C_{ud})$ (two-vs-three-flavor preference boundary from the left in $a$, driven rapidly rightward as $\alpha$ increases),
-3. $c_{s,uds}^2(a, C_{ud}, \alpha)/c^2 = 1$ (nearly vertical surface-causality wall from the right in $a$, nearly frozen near $a \approx 5.538$).
+2. $e^0_{uds}(a, C_{ud}, \alpha) = e^0_{ud}(a, C_{ud})$ (two-vs-three-flavor preference boundary from the left in $a$, driven rightward as $\alpha$ increases),
+3. $c_{s,uds}^2(a, C_{ud}, \alpha)/c^2 = 1$ (nearly vertical surface-causality wall from the right in $a$, near $a \approx 5.538$).
 
-Solving these three equations simultaneously to 80-digit precision yields the exact closure point:
+Solving these three equations simultaneously to 80-digit precision yields the closure vertex:
 
 $$
 \begin{aligned}
 a^* &= 5.5382028357965161720216254384032319129102707198932\dots \\
 C_{ud}^* &= 42.702253677555345650348380862749040844201454185997\dots\ \mathrm{MeV\,fm}^{-a^*} \\
-\alpha_{\max} &= 1.1359724696707812548287149351985641728556673006438\dots
+\alpha_* &= 1.1359724696707812548287149351985641728556673006438\dots
 \end{aligned}
 $$
 
-### Which Constraint Closes the Window?
+### Local Ceiling vs. Unproved Global Optimality
 
-**All three constraints bind simultaneously** at $(a^*, C_{ud}^*, \alpha_{\max})$:
-- Letting $g = (e^0_{uds} - 930,\; e^0_{uds} - e^0_{ud},\; c_{s,uds}^2/c^2 - 1) < 0$, the exact inverse sensitivity row at $(a^*, C_{ud}^*, \alpha_{\max})$ is
+**All three constraints bind simultaneously** at $(a^*, C_{ud}^*, \alpha_*)$:
+- Letting $g = (e^0_{uds} - 930,\; e^0_{uds} - e^0_{ud},\; c_{s,uds}^2/c^2 - 1) < 0$, the exact inverse sensitivity row at $(a^*, C_{ud}^*, \alpha_*)$ is
   $$
   \frac{\partial \alpha}{\partial g} = \bigl(+9.387288 \times 10^{-4}\ \mathrm{MeV}^{-1},\;\; +1.838107 \times 10^{-2}\ \mathrm{MeV}^{-1},\;\; +1.131104\bigr).
   $$
-  Because all three Lagrange multipliers are **strictly positive**, any strict interior point ($g_1, g_2, g_3 < 0$) near the vertex satisfies $\alpha < \alpha_{\max}$.
-- **Global optimality across $C_{ud} \in [35, 55]$:** Tracing the ridge $\{e^0_{uds} = e^0_{ud},\; c_{s,uds}^2/c^2 = 1\}$ over the entire benchmark domain $C_{ud} \in [35, 55]$ shows that both $\alpha$ and $e^0$ increase strictly monotonically with $C_{ud}$: from $(C_{ud}=35,\; \alpha=1.10992,\; e^0=903.00\ \mathrm{MeV})$ up to $(C_{ud}^* = 42.70225,\; \alpha_{\max}=1.13597246967,\; e^0=930.00\ \mathrm{MeV})$, and beyond $C_{ud}^*$ every ridge point violates $e^0_{uds} < 930\ \mathrm{MeV}$ (reaching $e^0 = 965.82\ \mathrm{MeV}$ at $C_{ud} = 55$).
-- **Classical Bodmer–Witten sub-window:** Along the triple point $(a_{\mathrm{tp}}(\alpha), C_{\mathrm{tp}}(\alpha))$, the curve $e^0_{ud} = 930\ \mathrm{MeV}$ has steeper negative slope ($dC_{ud}/da = -9.378$) than $e^0_{uds} = 930\ \mathrm{MeV}$ ($dC_{ud}/da = -6.110$). Consequently, the stricter classical Bodmer–Witten triangle $\{e^0_{uds} < 930 < e^0_{ud},\; c_{s,uds}^2 < 1\}$ remains non-empty for every $\alpha < \alpha_{\max}$ and pinches off at the **exact same ceiling** $\alpha_{\max}$.
-- **Exact match to published Table 1 (arXiv:2611.23071v1):** Our solver reproduces every tabulated entry of Teruya, Lugones & Grunfeld (e.g., $\alpha=1.000 \to a_{\mathrm{tp}}=4.751, C_{\mathrm{tp}}=50.9, a_c=5.477$; $\alpha=1.135 \to a_{\mathrm{tp}}=5.533, C_{\mathrm{tp}}=42.8, a_c=5.538$; $\alpha=1.140 \to a_{\mathrm{tp}}=5.560, C_{\mathrm{tp}}=42.5, a_c=5.540$) and confirms that at $\alpha = 1.135972469671$, $a_c - a_{\mathrm{tp}} = -1.075 \times 10^{-12} < 0$ (window already closed). Thus `1.135972469670` is the largest feasible 12-decimal-place value of $\alpha$, and `1.1359` is the sharpest possible 4-decimal benchmark score.
+  Because all three Lagrange multipliers are **strictly positive**, $(a^*, C_{ud}^*, \alpha_*)$ is a **strict local ceiling** for $\alpha$ (community review #2696 by Xinglang Zhang & Zhiqing Cui independently certified both $\alpha_*$ to 50 digits and a quantitative neighborhood box in which every strict feasible solution satisfies $\alpha < \alpha_*$ and every $\alpha \in [\alpha_* - 10^{-6}, \alpha_*)$ is feasible for the stricter Bodmer–Witten inequalities).
+- **Numerical evidence along the ridge $C_{ud} \in [35, 55]$ (global optimality NOT proved):** In `solve_and_certify.py`, `trace_closure_ridge()` samples eight discrete values of $C_{ud} \in [35, 55]$ along $\{e^0_{uds} = e^0_{ud},\; c_{s,uds}^2/c^2 = 1\}$ using continuation and point Newton steps, observing monotonic increase from $(C_{ud}=35,\; \alpha=1.10992,\; e^0=903.00\ \mathrm{MeV})$ through $(C_{ud}^* = 42.70225,\; \alpha_* = 1.13597246967,\; e^0 = 930.00\ \mathrm{MeV})$ to $(C_{ud}=55,\; e^0 = 965.82\ \mathrm{MeV})$. As pointed out in community review #2696, sampling eight discrete points does **not** certify the derivative along the whole interval $[35, 55]$ or exclude distant feasible branches elsewhere in $[5, 6] \times [35, 55] \times [1, 1.5]$. Accordingly, **global optimality of `1.1359` / `1.135972469670` across the entire benchmark box is presented as numerical evidence only, not a proved global ceiling.**
+- **Local classical Bodmer–Witten sub-window:** At the triple point $(a^*, C_{ud}^*, \alpha_*)$, the curve $e^0_{ud} = 930\ \mathrm{MeV}$ has steeper negative slope ($dC_{ud}/da = -9.378$) than $e^0_{uds} = 930\ \mathrm{MeV}$ ($dC_{ud}/da = -6.110$). Locally below $\alpha_*$, the stricter classical Bodmer–Witten triangle $\{e^0_{uds} < 930 < e^0_{ud},\; c_{s,uds}^2 < 1\}$ remains non-empty and pinches off at $\alpha_*$.
+- **Comparison with selected entries of Table 1 (arXiv:2611.23071v1):** `compute_table1_comparison()` reproduces selected benchmark rows of Teruya, Lugones & Grunfeld (e.g., $\alpha=1.000 \to a_{\mathrm{tp}}=4.751, C_{\mathrm{tp}}=50.9, a_c=5.477$; $\alpha=1.135 \to a_{\mathrm{tp}}=5.533, C_{\mathrm{tp}}=42.8, a_c=5.538$; $\alpha=1.140 \to a_{\mathrm{tp}}=5.560, C_{\mathrm{tp}}=42.5, a_c=5.540$) and confirms that along the local triple-point branch at $\alpha = 1.135972469671$, $a_c - a_{\mathrm{tp}} = -1.075 \times 10^{-12} < 0$.
 
 ---
 
 ## Literature Verification & Novelty
 
-All sources below were opened directly and verified before citing; an arXiv API check for QMDD and Teruya/Lugones papers confirms that arXiv:2611.23071v1 (submitted 17 Nov 2026) is the latest published result on this model and only reports a direct feasible scan endpoint at $\alpha = 1.135$ with an approximate 3-decimal closure estimate $\alpha_{\mathrm{crit}} \simeq 1.136$. Our certified witness at $\alpha = 1.135972469670$ (score `1.1359`) strictly improves the published feasible record and establishes the exact 50-digit closure ceiling $\alpha_{\max} = 1.13597246967078\dots < 1.1360$.
+All sources below were opened directly and verified before citing; an arXiv API check for QMDD and Teruya/Lugones papers confirms that arXiv:2611.23071v1 (submitted 17 Nov 2026) is the latest published result on this model and reports a direct feasible scan endpoint at $\alpha = 1.135$ with an approximate 3-decimal closure estimate $\alpha_{\mathrm{crit}} \simeq 1.136$. Our certified witness at $\alpha = 1.135972469670$ (score `1.1359`) strictly improves the published feasible record and lies within $7.813 \times 10^{-13}$ of the local codimension-3 closure vertex $\alpha_* = 1.13597246967078\dots < 1.1360$.
 
 1. **G. Teruya, G. Lugones, and A. G. Grunfeld**, *Flavor-dependent quark-mass scaling and the fate of the strange-matter window in self-bound quark stars*, arXiv:2611.23071v1 (17 Nov 2026). Opened: <https://arxiv.org/abs/2611.23071> and <https://arxiv.org/html/2611.23071v1>.
 2. **G. Teruya, G. Lugones, and A. G. Grunfeld**, *Self-bound quark stars with a first-order two-to-three flavor phase transition*, arXiv:2511.16874v2 (last revised 16 Mar 2026). Opened: <https://arxiv.org/abs/2511.16874>.

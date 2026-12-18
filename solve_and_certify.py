@@ -499,7 +499,7 @@ def main():
             f"a_c - a_tp={mp.nstr(gap, 6):>12s}"
         )
 
-    print("\n=== 3. Global Closure Ridge {e^0_uds = e^0_ud, c^2_s = 1} over C_ud in [35, 55] ===")
+    print("\n=== 3. Discrete Numerical Ridge Sample {e^0_uds = e^0_ud, c^2_s = 1} at 8 C_ud values in [35, 55] ===")
     for C_s, a_r, al_r, e_r in trace_closure_ridge():
         print(
             f"  C_ud={C_s:>15s}: a={mp.nstr(a_r, 9):>11s}, "
@@ -510,7 +510,7 @@ def main():
     a_str, C_str, alpha_str, s3, s2 = select_optimal_12dp_witness(a_star, C_star, alpha_star)
     gap_to_ceiling = alpha_star - mp.mpf(alpha_str)
     print(f"Selected parameters: a = {a_str}, C_ud = {C_str}, alpha = {alpha_str}")
-    print(f"Gap below exact analytical ceiling alpha_max - alpha = {mp.nstr(gap_to_ceiling, 8)}")
+    print(f"Gap below local codimension-3 closure vertex alpha* - alpha = {mp.nstr(gap_to_ceiling, 8)}")
 
     witness = {
         "a": a_str,
